@@ -94,6 +94,10 @@ include(FloatTetwildDependencies)
 
 # add_library() can only be called without any source since CMake 3.11 ...
 add_library(${PROJECT_NAME} src/Logger.cpp)
+get_target_property(floatTetwildType ${PROJECT_NAME} TYPE)
+if(floatTetwildType STREQUAL "SHARED_LIBRARY")
+    target_compile_definitions(${PROJECT_NAME} PUBLIC FLOAT_TETWILD_SHARED)
+endif()
 
 # Public include directory for FloatTetwild
 target_include_directories(${PROJECT_NAME} PUBLIC ${PROJECT_BINARY_DIR}/include "${FLOAT_TETWILD_EXTERNAL}/mpfr")
