@@ -14,11 +14,22 @@
 #include <spdlog/fmt/ranges.h>
 #include <spdlog/spdlog.h>
 
+#if defined(_WIN32) && defined(FLOAT_TETWILD_SHARED)
+#  ifdef FloatTetwild_EXPORTS
+#    define FLOAT_TETWILD_API __declspec(dllexport)
+#  else
+#    define FLOAT_TETWILD_API __declspec(dllimport)
+#  endif
+#else
+#  define FLOAT_TETWILD_API
+#endif
+
 namespace floatTetWild {
 
 struct Logger
 {
-    static std::shared_ptr<spdlog::logger> logger_;
+    // Data must be dllimported, export-all only covers functions.
+    FLOAT_TETWILD_API static std::shared_ptr<spdlog::logger> logger_;
 
     // By default, write to stdout, but don't write to any file
     static void init(bool                      use_cout = true,
