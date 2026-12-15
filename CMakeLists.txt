@@ -55,6 +55,11 @@ endif()
 option(FLOAT_TETWILD_ENABLE_TBB         "Enable TBB"                    ON)
 option(FLOAT_TETWILD_USE_FLOAT          "Use floats instead of double"  OFF)
 option(FLOAT_TETWILD_WITH_SANITIZERS    "Use sanitizers"                OFF)
+# Link this target for Shewchuk predicates (exactinit, orient3d) instead of the bundled copy.
+set(FLOAT_TETWILD_PREDICATES_TARGET "" CACHE STRING "External double-precision predicates target")
+if(FLOAT_TETWILD_PREDICATES_TARGET AND FLOAT_TETWILD_USE_FLOAT)
+	message(FATAL_ERROR "FLOAT_TETWILD_PREDICATES_TARGET needs double; turn off FLOAT_TETWILD_USE_FLOAT")
+endif()
 
 # Sanitizer options
 option(SANITIZE_ADDRESS   "Sanitize Address"       OFF)

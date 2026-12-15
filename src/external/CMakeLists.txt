@@ -26,6 +26,11 @@ set(SOURCES
 	Rational.h
 )
 
+if(FLOAT_TETWILD_PREDICATES_TARGET)
+	list(REMOVE_ITEM SOURCES predicates.c)
+	target_link_libraries(FloatTetwild PRIVATE ${FLOAT_TETWILD_PREDICATES_TARGET})
+endif()
+
 prepend_current_path(SOURCES)
 float_tetwild_copy_headers(${SOURCES})
 float_tetwild_set_source_group(${SOURCES})
