@@ -2,6 +2,12 @@
 
 extern "C" floatTetWild::Scalar orient3d(const floatTetWild::Scalar *pa, const floatTetWild::Scalar *pb, const floatTetWild::Scalar *pc, const floatTetWild::Scalar *pd);
 extern "C" floatTetWild::Scalar orient2d(const floatTetWild::Scalar *pa, const floatTetWild::Scalar *pb, const floatTetWild::Scalar *pc);
+extern "C" void exactinit();
+
+namespace {
+	// predicates.c's error bounds are private to it, and orient3d()/orient2d() need exactinit() to have set them.
+	const bool predicates_initialized = (exactinit(), true);
+}
 
 #include <geogram/delaunay/delaunay_3d.h>
 namespace floatTetWild {
